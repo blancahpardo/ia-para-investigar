@@ -1,0 +1,487 @@
+:root {
+  --azul: #003b5c;
+  --azul-d: #00283f;
+  --azul-2: #2e6f95;
+  --amar: #f4c542;
+  --gris: #34484f;
+  --claro: #f3f3f4;
+  --humo: #9fb1ba;
+  --rojo: #c0392b;
+  --verde: #2e8b57;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--gris);
+  background: #fff;
+}
+
+/* ---------- Gate (contraseña) ---------- */
+#gate {
+  position: fixed;
+  inset: 0;
+  background: var(--azul);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 999;
+}
+#gate .box { max-width: 380px; width: 100%; text-align: center; }
+#gate .kicker {
+  color: var(--amar);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+#gate h1 { color: #fff; font-size: 26px; margin: 0 0 14px; }
+#gate p { color: var(--humo); font-size: 14px; margin: 0 0 26px; }
+#gate input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  margin-bottom: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#gate input:focus { outline: 2px solid var(--amar); }
+#gate button.submit {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--amar);
+  color: var(--azul-d);
+  font-size: 15px;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+#gate button.submit:hover { filter: brightness(1.05); }
+#gate .error { color: #ff8a80; font-size: 13px; margin-top: 12px; min-height: 16px; }
+
+/* ---------- App shell: todo cabe en una pantalla, sin scroll ---------- */
+#app { display: none; height: 100vh; background: #fff; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  flex: 0 0 auto;
+  background: var(--azul);
+  padding: 8px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar .brand { color: var(--amar); font-weight: bold; font-size: 14px; letter-spacing: 1px; }
+.topbar button {
+  background: none;
+  border: 1px solid var(--humo);
+  color: var(--humo);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.topbar button:hover { color: #fff; border-color: #fff; }
+
+#app-root {
+  flex: 1;
+  min-height: 0;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 5vw 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- Breadcrumbs ---------- */
+.crumbs {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.crumb-home, .crumb-link {
+  background: none;
+  border: none;
+  color: var(--azul);
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 2px;
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: underline;
+}
+.crumb-sep { color: var(--humo); }
+.crumb-current { color: var(--humo); }
+
+/* ---------- Menu (grid de tarjetas) ---------- */
+.menu-center {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+.menu { width: 100%; }
+.menu-title { color: var(--azul); font-size: 30px; margin: 0 0 10px; text-align: center; }
+.menu-tagline { color: var(--azul); font-size: 24px; font-weight: bold; font-style: italic; margin: 0 auto 14px; max-width: 720px; text-align: center; line-height: 1.35; }
+.menu-subtitle { color: var(--humo); font-size: 17px; margin: 0 auto 20px; max-width: 680px; text-align: center; }
+
+.menu-root .menu-title { font-size: 46px; margin-bottom: 18px; }
+
+.menu-presenter { color: var(--azul); font-size: 17px; font-weight: bold; margin: 0 0 2px; text-align: center; }
+.menu-institution { color: var(--azul-2); font-size: 15px; font-style: italic; margin: 0 0 20px; text-align: center; }
+
+.cta-btn {
+  display: block;
+  margin: 6px auto 0;
+  background: var(--amar);
+  color: var(--azul-d);
+  border: none;
+  border-radius: 12px;
+  padding: 16px 44px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.cta-btn:hover { filter: brightness(1.05); }
+.cta-btn-disabled { cursor: default; }
+.cta-btn-disabled:hover { filter: none; }
+
+.closing-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  width: 100%;
+}
+
+/* Filas de tarjetas centradas: la anchura máxima la fija app.js según el nº de tarjetas,
+   para que 2/3 queden en una sola fila y 4 (2+2) / 5 (3+2) se repartan siempre centradas. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin: 34px auto 0;
+}
+.card {
+  flex: 0 0 240px;
+  width: 240px;
+  background: var(--claro);
+  border: none;
+  border-radius: 14px;
+  padding: 26px 20px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(159, 177, 186, 0.28);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(159, 177, 186, 0.4); }
+.card-icon { font-size: 30px; margin-bottom: 10px; }
+.card-title { color: var(--azul); font-size: 17px; font-weight: bold; line-height: 1.3; }
+.card-plain { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 60px; }
+
+/* ---------- Content screen (pantalla de palabras clave), ajustada sin scroll ---------- */
+.content { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 2px; overflow: hidden; }
+.point-index { flex: 0 0 auto; color: var(--humo); font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-bottom: 4px; }
+.content-title { color: var(--azul); font-size: 26px; margin: 0 0 14px; }
+
+.content-big { justify-content: center; }
+.content-big .content-title { display: none; }
+.content-big .content-body { flex-direction: column; align-items: center; justify-content: center; }
+.content-big .keywords { flex: 0 0 auto; text-align: center; justify-content: center; }
+.content-big .keywords li {
+  font-size: 44px;
+  font-weight: bold;
+  color: var(--azul);
+  background: none;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.content-body { flex: 1; min-height: 0; display: flex; gap: 28px; overflow: hidden; }
+
+/* Columna izquierda: palabras clave + (si existe) el botón lateral, centradas como grupo */
+.left-col {
+  flex: 1 1 320px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  overflow: auto;
+}
+.content-big .left-col { flex: 0 0 auto; width: 100%; }
+
+.keywords { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.keywords li {
+  background: var(--claro);
+  color: var(--gris);
+  font-size: 19px;
+  font-weight: bold;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 5px solid var(--amar);
+}
+
+/* Botón lateral tipo "Ejemplo" / "¡Ojo!": bajo las palabras clave, más grande que un extra-btn normal */
+.side-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--amar);
+  border: none;
+  color: var(--azul-d);
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.side-btn:hover { filter: brightness(1.05); }
+.side-btn .extra-btn-icon { font-size: 19px; }
+
+/* ---------- Título + botón de caso + subtítulo ---------- */
+.content-title-row { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.content-title-row .content-title { margin: 0; }
+.case-btn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--amar);
+  color: var(--azul-d);
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1;
+}
+.case-btn:hover { filter: brightness(1.08); }
+.content-subtitle { color: var(--azul); font-size: 16px; font-style: italic; margin: 0 0 20px; }
+.content:has(.content-title-row) .content-title { margin-bottom: 0; }
+
+/* ---------- Galería de imágenes (clicables): todas caben en la mitad derecha sin scroll ---------- */
+.img-gallery { flex: 1 1 360px; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.img-thumb { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.img-top-label { flex: 0 0 auto; font-size: 12px; font-weight: bold; color: var(--azul); margin-bottom: 4px; }
+.img-frame {
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-clickable { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; cursor: zoom-in; object-fit: contain; }
+.img-caption { flex: 0 0 auto; font-size: 10.5px; color: var(--humo); font-style: italic; margin-top: 4px; line-height: 1.3; }
+.img-caption-center { text-align: center; margin-top: 10px; }
+
+/* ---------- Pantalla de imagen completa (imageOnly) ---------- */
+.content-imageonly .content-title { flex: 0 0 auto; text-align: center; }
+.imageonly-frame {
+  flex: 1;
+  min-height: 0;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.imageonly-img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; cursor: zoom-in; object-fit: contain; }
+
+/* ---------- Botones extra (referencias, ejemplo, operadores, podcast, vídeo...) ---------- */
+.extra-buttons-row { flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.extra-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--claro);
+  border: 1px solid var(--humo);
+  color: var(--azul);
+  border-radius: 20px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.extra-btn:hover { background: #e5e9ea; }
+.extra-btn-icon { font-size: 15px; }
+
+/* ---------- Modal / lightbox ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 40, 63, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  z-index: 1000;
+}
+.modal-overlay[hidden] { display: none; }
+.modal-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 92vw;
+  max-height: 92vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.modal-close {
+  align-self: flex-end;
+  background: var(--claro);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--azul);
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.modal-img { max-width: 88vw; max-height: 78vh; object-fit: contain; display: block; }
+
+/* Variante "imagen grande + nota lateral" (Ejemplo, ¡Ojo!): la cita nunca queda perdida al final */
+.modal-box-row { flex-direction: row; align-items: flex-start; gap: 22px; max-width: 95vw; max-height: 94vh; padding-top: 44px; }
+.modal-box-row .modal-close { position: absolute; top: 14px; right: 14px; margin: 0; z-index: 2; }
+.modal-box-row .modal-img-big { max-width: 68vw; max-height: 88vh; }
+.modal-caption-side {
+  flex: 0 0 240px;
+  max-height: 88vh;
+  overflow: auto;
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.modal-missing {
+  width: min(420px, 80vw);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  border: 2px dashed var(--humo);
+  border-radius: 14px;
+  color: var(--gris);
+}
+.modal-caption { font-size: 12px; color: var(--humo); font-style: italic; margin-top: 12px; text-align: center; max-width: 700px; }
+.modal-citations { max-width: 680px; }
+.citation-item { font-size: 15px; line-height: 1.6; color: var(--gris); margin: 0 0 16px; }
+.modal-audio { width: min(560px, 80vw); }
+.modal-video { max-width: 80vw; max-height: 74vh; }
+.modal-pdf { width: min(820px, 88vw); height: 74vh; border: none; }
+.modal-text { font-size: 17px; font-weight: bold; color: var(--azul); max-width: 560px; text-align: center; line-height: 1.5; margin: 10px 0; }
+
+/* ---------- Screenshot slot ---------- */
+.shot-slot {
+  flex: 1 1 360px;
+  min-height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--claro);
+}
+.shot-img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; cursor: zoom-in; }
+.shot-placeholder {
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  border: 2px dashed var(--humo);
+  border-radius: 14px;
+  color: var(--gris);
+}
+.shot-ph-icon { font-size: 34px; margin-bottom: 8px; }
+.shot-ph-label { font-weight: bold; color: var(--azul); margin-bottom: 6px; }
+.shot-ph-spec { font-size: 13px; color: var(--humo); max-width: 280px; }
+
+/* ---------- Navegación entre puntos: siempre visible al pie, sin scroll ---------- */
+.point-nav { flex: 0 0 auto; display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; }
+.nav-btn {
+  background: var(--azul);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.nav-btn:hover { background: var(--azul-d); }
+.nav-btn:disabled { background: var(--humo); cursor: not-allowed; opacity: 0.5; }
+.nav-up { background: var(--claro); color: var(--azul); }
+.nav-up:hover { background: #e5e9ea; }
+
+.app-footer {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 6px 6vw;
+  font-size: 10px;
+  color: var(--humo);
+  font-style: italic;
+}
+
+/* ---------- Responsive: en pantallas pequeñas se prioriza poder leerlo todo,
+   así que se permite scroll en vez de forzar que quepa en una sola pantalla. ---------- */
+@media (max-width: 700px) {
+  #app-root { overflow: auto; }
+  .menu-center { flex: none; min-height: 100%; overflow: visible; }
+  .content { flex: none; min-height: 100%; overflow: visible; }
+  .content-body { overflow: visible; }
+  .img-gallery { overflow: visible; }
+  .img-thumb { flex: none; }
+  .img-frame { min-height: 180px; }
+  .imageonly-frame { min-height: 220px; }
+  .keywords { overflow: visible; }
+
+  .menu-title { font-size: 24px; }
+  .menu-root .menu-title { font-size: 30px; }
+  .menu-tagline { font-size: 18px; }
+  .content-title { font-size: 22px; }
+  .content-big .keywords li { font-size: 28px; }
+  .grid { max-width: 100% !important; }
+  .card { flex: 1 1 140px; width: auto; max-width: 220px; }
+  .point-nav { justify-content: center; flex-wrap: wrap; }
+  .extra-buttons-row { justify-content: center; }
+}
