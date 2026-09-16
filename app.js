@@ -301,7 +301,7 @@
 
   // Nº de columnas por fila según el nº de tarjetas, para que queden siempre centradas:
   // 2 → 1 fila de 2 · 3 → 1 fila de 3 · 4 → 2+2 · 5 → 3+2 · 6 → 3+3 · más → 3 por fila.
-  var CARD_WIDTH = 240;
+  var CARD_WIDTH = 270;
   var CARD_GAP = 18;
   function idealCols(n) {
     if (n <= 1) return 1;
