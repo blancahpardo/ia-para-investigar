@@ -302,7 +302,7 @@ const CONTENT = {
           id: "b3-c2",
           title: "La rata imposible",
           keywords: [
-            "Revista Frontiers, 2023",
+            "Revista Frontiers, febrero de 2024",
             "Imagen generada por IA",
             "Genitales gigantes + texto sin sentido",
             "Pasó la revisión científica",
@@ -312,7 +312,7 @@ const CONTENT = {
             {
               src: "assets/img/b3-c2.png",
               caption:
-                "Guo, X., Dong, L., y Hao, D. (2023). RETRACTED: Cellular functions of spermatogonial stem cells in relation to JAK/STAT signaling pathway. Frontiers in Cell and Developmental Biology, 11, artículo 1339390. https://doi.org/10.3389/fcell.2023.1339390",
+                "Guo, X., Dong, L., y Hao, D. (2023). RETRACTED: Cellular functions of spermatogonial stem cells in relation to JAK/STAT signaling pathway. Frontiers in Cell and Developmental Biology, 11, artículo 1339390 (publicado el 13 de febrero de 2024; retractado el 16 de febrero de 2024). https://doi.org/10.3389/fcell.2023.1339390",
             },
           ],
         },
