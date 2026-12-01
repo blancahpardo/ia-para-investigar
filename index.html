@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IA para investigar — Charla Bachillerato</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="antigua/style.css">
 </head>
 <body>
 
@@ -19,16 +19,38 @@
   </div>
 </div>
 
-<div id="app">
-  <div class="topbar">
-    <span class="brand">IA PARA INVESTIGAR</span>
-    <button id="fullscreen-btn">⛶ Pantalla completa</button>
-  </div>
-  <div id="app-root"></div>
-  <footer class="app-footer">© Dra. Blanca Hernández Pardo · IA para investigar · Todos los derechos reservados.</footer>
-</div>
+<script>
+(function () {
+  "use strict";
+  // Solo se guardan los hashes SHA-256. Cada contraseña abre una versión distinta de la charla.
+  var VERSIONS = {
+    "3d77a2acba4081d9a40a6f5679bb41da56a541164db67b26e05d1a30aab18b55": "antigua",
+    "c623e9c636c5be67dffde6943c5880c7653c8840a9de8d77f31658846f1a051d": "nueva"
+  };
 
-<script src="content.js"></script>
-<script src="app.js"></script>
+  function tryUnlock() {
+    var enc = new TextEncoder().encode(document.getElementById("pw").value);
+    crypto.subtle.digest("SHA-256", enc).then(function (buf) {
+      var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+      var v = VERSIONS[hex];
+      if (!v) {
+        document.getElementById("err").textContent = "Contraseña incorrecta.";
+        return;
+      }
+      try {
+        sessionStorage.setItem("iainv_version", v);
+      } catch (e) {}
+      location.href = v + ".html";
+    });
+  }
+
+  document.getElementById("enter").addEventListener("click", tryUnlock);
+  document.getElementById("pw").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") tryUnlock();
+  });
+})();
+</script>
 </body>
 </html>

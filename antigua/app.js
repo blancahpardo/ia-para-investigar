@@ -1,49 +1,19 @@
 (function () {
   "use strict";
 
-  // ---------- Contraseña (mismo mecanismo que blancahpardo.github.io/pln: solo se guarda el hash) ----------
-  var HASH = "a8fa60a3db5e414eb4420f7214053eee0ddc102e6da73868ad676590e51a436a";
-  var SESSION_KEY = "iainv_unlocked";
-
-  function sha256Hex(text) {
-    var enc = new TextEncoder().encode(text);
-    return crypto.subtle.digest("SHA-256", enc).then(function (buf) {
-      return Array.prototype.map
-        .call(new Uint8Array(buf), function (b) {
-          return b.toString(16).padStart(2, "0");
-        })
-        .join("");
-    });
-  }
-
-  function tryUnlock() {
-    var val = document.getElementById("pw").value;
-    sha256Hex(val).then(function (hex) {
-      if (hex === HASH) {
-        reveal();
-        try {
-          sessionStorage.setItem(SESSION_KEY, "1");
-        } catch (e) {}
-      } else {
-        document.getElementById("err").textContent = "Contraseña incorrecta.";
-      }
-    });
-  }
-
+  // ---------- Acceso: la contraseña se pide en index.html, que decide qué versión se abre ----------
   function reveal() {
-    document.getElementById("gate").style.display = "none";
     document.getElementById("app").style.display = "flex";
     initApp();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("enter").addEventListener("click", tryUnlock);
-    document.getElementById("pw").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") tryUnlock();
-    });
+    var ok = false;
     try {
-      if (sessionStorage.getItem(SESSION_KEY) === "1") reveal();
+      ok = sessionStorage.getItem("iainv_version") === "antigua";
     } catch (e) {}
+    if (ok) reveal();
+    else location.replace("index.html");
   });
 
   // ---------- Helpers DOM ----------
